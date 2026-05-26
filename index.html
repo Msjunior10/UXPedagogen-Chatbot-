@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">UXPedagogen Studentstod</title>
+
+    <!-- STYLES -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="portal-topbar">
+        <div class="portal-topbar-inner">
+            <div class="portal-brand">
+                <div class="portal-brand-mark">UxP</div>
+                <div class="portal-brand-text">UXPedagogen</div>
+            </div>
+
+            <nav class="portal-nav" aria-label="Portal navigation">
+                <a class="portal-nav-link active" href="#" data-i18n="nav-support">Studentstöd</a>
+                <a class="portal-nav-link" href="#" data-i18n="nav-courses">Kurser</a>
+                <a class="portal-nav-link" href="#" data-i18n="nav-groups">Grupper</a>
+            </nav>
+
+            <div class="portal-toolbar">
+                <button class="toolbar-icon" type="button" aria-label="Search">⌕</button>
+                <button class="toolbar-icon" type="button" aria-label="Notifications">◌</button>
+                <div class="language-selector">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="sv">Svenska</option>
+                        <option value="ar">العربية</option>
+                        <option value="syc">ܣܘܪܝܝܐ (Syriac)</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="de">Deutsch</option>
+                        <option value="it">Italiano</option>
+                        <option value="pt">Português</option>
+                        <option value="ru">Русский</option>
+                        <option value="zh">中文</option>
+                        <option value="ja">日本語</option>
+                        <option value="ko">한국어</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="header-content">
+            <div>
+                <p class="eyebrow" data-i18n="portal-label">UXPedagogen Studentportal</p>
+                <h1 id="main-title" data-i18n="title">UXPedagogen Studentstöd</h1>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-container">
+        <div class="dashboard-layout">
+            <aside class="info-panel left-panel">
+                <div class="panel-card intro-card">
+                    <p class="panel-label" data-i18n="faq-first-label">FAQ-först</p>
+                    <h2 data-i18n="intro-title">Byggd för frågor i studentportalen</h2>
+                    <p data-i18n="intro-description">
+                        Boten borjar med vanliga fragor om lektioner, uppgifter, feedback, Figma och kontakt med larare.
+                        Om standardsvaren inte racker kan du skicka samma fraga vidare till AI-laget.
+                    </p>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-heading">
+                        <h3 data-i18n="faq-topics-title">Vanliga ämnen</h3>
+                        <span class="panel-badge" data-i18n="live-faq-badge">Live FAQ</span>
+                    </div>
+                    <ul id="faq-overview" class="faq-overview"></ul>
+                </div>
+
+                <div class="panel-card compact-card">
+                    <h3 data-i18n="use-case-title">Det här kan du göra</h3>
+                    <p data-i18n="use-case-description">
+                        Anvand assistenten for snabba svar om kurser, inlamningar, feedback,
+                        Figma och kontakt med larare. Borja med en snabbfraga eller skriv din egen fraga direkt.
+                    </p>
+                </div>
+            </aside>
+
+            <section class="chat-shell center-panel">
+                <div class="chat-shell-header">
+                    <div>
+                        <p class="panel-label" data-i18n="support-label">Studentstöd</p>
+                        <h2 data-i18n="welcome-message">Hej! Jag hjälper dig med vanliga frågor om kurser, uppgifter och feedback.</h2>
+                    </div>
+                    <div class="chat-status">
+                        <span class="status-dot"></span>
+                        <span id="assistant-status" data-i18n="status-default">FAQ först, AI vid behov</span>
+                    </div>
+                </div>
+
+                <div id="chat-messages" class="chat-messages"></div>
+
+                <div class="composer-shell">
+                    <div class="composer-toprow">
+                        <span data-i18n="common-quick-questions">Vanliga snabbfrågor</span>
+                        <button id="refresh-suggestions" class="ghost-btn" type="button" data-i18n="refresh-suggestions">Visa andra förslag</button>
+                    </div>
+
+                    <div id="suggestion-list" class="suggestion-list"></div>
+
+                    <div id="main-content" class="composer-row">
+                        <input id="word-input" type="text" dir="auto" data-i18n-placeholder="input-placeholder" placeholder="Skriv din fråga om studentportalen...">
+                        <button id="ai-handoff-btn" class="secondary-btn" type="button" data-i18n="ai-handoff-button">Fortsätt med AI</button>
+                        <button id="submit-btn" data-i18n="send-button">Skicka</button>
+                    </div>
+
+                    <p class="helper-text" data-i18n="helper-text">
+                        Fragor matchas mot portalens FAQ forst. Om du inte far det svar du behover kan du skicka vidare till AI-laget.
+                    </p>
+                </div>
+            </section>
+
+            <aside class="info-panel right-panel">
+                <div class="panel-card side-highlight-card">
+                    <h3 data-i18n="quick-help-title">Snabbhjälp</h3>
+                    <ul class="mini-list">
+                        <li data-i18n="quick-help-1">Frågor om lektioner och deadlines</li>
+                        <li data-i18n="quick-help-2">Hjälp med Figma-länkar och inlämning</li>
+                        <li data-i18n="quick-help-3">AI-fallback för mer avancerade frågor</li>
+                    </ul>
+                </div>
+
+                <div class="panel-card">
+                    <h3 data-i18n="system-status-title">Systemstatus</h3>
+                    <div class="status-list">
+                        <div class="status-row">
+                            <span data-i18n="status-faq-label">FAQ-lager</span>
+                            <strong data-i18n="status-active">Aktivt</strong>
+                        </div>
+                        <div class="status-row">
+                            <span data-i18n="status-ai-label">AI-fallback</span>
+                            <strong data-i18n="status-ai-ready">AI-svar är tillgängliga</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h3 data-i18n="common-flows-title">Vanliga flöden</h3>
+                    <ul class="mini-list muted-list">
+                        <li data-i18n="flow-1">1. Välj snabbfråga</li>
+                        <li data-i18n="flow-2">2. Läs FAQ-svar</li>
+                        <li data-i18n="flow-3">3. Gå vidare till AI vid behov</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <span class="spn" data-i18n="footer-text">© 2026 UXPedagogen chatbot prototype för studentportalen</span>
+    </footer>
+        
+</body>
+
+<!-- AXIOS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.3.4/axios.min.js"></script>
+<script src="faq-data.js"></script>
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+</html>
